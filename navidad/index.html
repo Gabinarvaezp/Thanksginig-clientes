@@ -284,7 +284,7 @@ main{padding-top:20px}
 .iph-body{display:flex;flex-direction:column;align-items:flex-end;gap:5px;padding:12px 10px 12px}
 .iph-body>*{flex-shrink:0}
 .iph-vid{position:relative;width:150px;height:267px;border-radius:16px;overflow:hidden;background:#5E0A16;cursor:pointer}
-.iph-vid video{width:100%;height:100%;object-fit:cover;display:block}
+.iph-vid video,.iph-vid img{width:100%;height:100%;object-fit:cover;display:block}
 .iph-vid span{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.45);padding:4px 8px;border-radius:20px;backdrop-filter:blur(4px)}
 .iph-msg{max-width:88%;background:#1d8bff;color:#fff;border-radius:18px 18px 5px 18px;padding:9px 12px;font-size:13.5px;line-height:1.38;white-space:pre-wrap}
 .iph-del{font-size:10.5px;color:#9a9aa0;margin-right:2px}
@@ -396,9 +396,8 @@ Jorgie +1 310 944 0587
 Iliana +1 310 415 6794
 Pao +57 300 645 1663</textarea>
       <button class="full" id="testBatchBtn">Probar envío rápido</button></div>
-    <div class="box"><b>Atajos de Navidad (una sola vez)</b><br>En la app <b>Atajos</b> del iPhone cree uno nuevo llamado <b>Navidad Lote</b> con estos pasos:<br>
-      1. <b>Obtener contenido de URL</b> con este enlace:<br>
-      <input class="search" readonly style="margin:8px 0;width:100%;font-size:13px" value="https://gabinarvaezp.github.io/Thanksginig-clientes/navidad/Navidad.mp4" onclick="this.select()"><br>
+    <div class="box"><b>Atajos de Navidad (una sola vez)</b><br>Son 4 atajos iguales; solo cambia el enlace del primer paso. En la app <b>Atajos</b> del iPhone cree uno llamado <b>Navidad Lote</b> con estos pasos:<br>
+      1. <b>Obtener contenido de URL</b> con el enlace de la lista de abajo.<br>
       2. <b>Dividir texto</b>: Entrada del atajo, separador personalizado <b>@@@</b>.<br>
       3. <b>Repetir con cada</b> elemento:<br>
       &nbsp;&nbsp;· <b>Dividir texto</b>: Elemento de repetición, separador <b>|||</b><br>
@@ -408,10 +407,12 @@ Pao +57 300 645 1663</textarea>
       &nbsp;&nbsp;· <b>Enviar mensaje</b>: Mensaje a Numero<br>
       &nbsp;&nbsp;· <b>Esperar</b> 3 segundos<br>
       4. En los dos "Enviar mensaje" desactive <b>Mostrar al ejecutar</b>.<br>
-      5. Para inglés: duplique <b>Navidad Lote</b>, llámelo <b>Christmas Lote</b> y cambie el enlace a:<br>
-      <input class="search" readonly style="margin:8px 0;width:100%;font-size:13px" value="https://gabinarvaezp.github.io/Thanksginig-clientes/navidad/Christmas.mp4" onclick="this.select()"><br>
-      Así no hay que guardar el video en iCloud: el atajo lo toma de aquí.
-      <a class="full" style="display:block;text-align:center;text-decoration:none;border-radius:12px;padding:13px;margin-top:10px;background:#fff;color:#1F4A3A;font-weight:600;border:1px solid #E2DCCF" href="Navidad.mp4" download>Descargar video en español</a><a class="full" style="display:block;text-align:center;text-decoration:none;border-radius:12px;padding:13px;margin-top:8px;background:#fff;color:#1F4A3A;font-weight:600;border:1px solid #E2DCCF" href="Christmas.mp4" download>Descargar video en inglés</a></div>
+      Luego duplíquelo 3 veces y cambie el nombre y el enlace:<br>
+      <b>Navidad Lote</b> (video español)<input class="search" readonly style="margin:6px 0 10px;width:100%;font-size:13px" value="https://gabinarvaezp.github.io/Thanksginig-clientes/navidad/Navidad.mp4" onclick="this.select()">
+      <b>Christmas Lote</b> (video inglés)<input class="search" readonly style="margin:6px 0 10px;width:100%;font-size:13px" value="https://gabinarvaezp.github.io/Thanksginig-clientes/navidad/Christmas.mp4" onclick="this.select()">
+      <b>Navidad Foto</b> (imagen español, 75+)<input class="search" readonly style="margin:6px 0 10px;width:100%;font-size:13px" value="https://gabinarvaezp.github.io/Thanksginig-clientes/navidad/Navidad_Imagen.jpg" onclick="this.select()">
+      <b>Christmas Foto</b> (imagen inglés, 75+)<input class="search" readonly style="margin:6px 0 10px;width:100%;font-size:13px" value="https://gabinarvaezp.github.io/Thanksginig-clientes/navidad/Christmas_Image.jpg" onclick="this.select()">
+    </div>
     <div class="box"><b>Volver a empezar</b><br>Borra las marcas de enviados en este teléfono.
       <button class="full ghost" id="resetBtn">Reiniciar progreso</button></div>
   </div>
@@ -419,7 +420,7 @@ Pao +57 300 645 1663</textarea>
 <div class="sheet" id="sheetBatch">
   <div class="sheet-h"><h3>Envío rápido</h3><button data-close>Cerrar</button></div>
   <div class="set">
-    <div class="box">Envía el video y el mensaje a varios clientes con un toque, <b>cada uno por separado</b>. Necesita los atajos <b>Navidad Lote</b> y <b>Christmas Lote</b> en el iPhone (ver Ajustes).
+    <div class="box">Envía el video y el mensaje a varios clientes con un toque, <b>cada uno por separado</b>. Necesita los 4 atajos de Navidad en el iPhone (ver Ajustes).
       <div class="tabs" id="batchLang" style="padding:12px 0 0"><button data-bl="es" class="on">Español</button><button data-bl="en">Inglés</button></div>
       <div class="tabs" style="padding:8px 0 0"><button data-n="5">5</button><button data-n="10" class="on">10</button><button data-n="20">20</button></div>
     </div>
@@ -448,9 +449,13 @@ Pao +57 300 645 1663</textarea>
 
 <script>
 const MSG = {
-  es: (n, pl) => `Hola${n?' '+n:''}, que esta Navidad llene su hogar de paz, amor y momentos en familia. Gracias por dejarme ser parte de su año. ${pl?'Les deseo':'Le deseo a usted y a su familia'} un 2027 con salud, unión y nuevos comienzos.\n\n¡Feliz Navidad y próspero Año Nuevo!\n\nCon cariño,\nJorge Martínez`,
-  en: (n, pl) => `Hi${n?' '+n:''}, may this Christmas fill your home with peace, love and time with family. Thank you for letting me be part of your year. Wishing you${pl?' all':' and your family'} a 2027 full of health, togetherness and new beginnings.\n\nMerry Christmas and Happy New Year!\n\nWarmly,\nJorge Martínez`
+  es: (n, pl) => `Hola${n?' '+n:''}, gracias por su confianza y su cariño. ${pl?'Les deseo':'Le deseo'} una Navidad llena de bendiciones y un Año Nuevo lleno de salud para ${pl?'ustedes':'usted'} y su familia.\n\n¡Feliz Navidad y próspero Año Nuevo!\n\nCon cariño,\nJorge Martínez`,
+  en: (n, pl) => `Hi${n?' '+n:''}, thank you for your trust and your kindness. I wish you${pl?' all':''} a Christmas full of blessings and a New Year full of health for you and your family.\n\nMerry Christmas and Happy New Year!\n\nWarmly,\nJorge Martínez`
 };
+const AGE_IMG = 75;   /* hogares donde todos tienen 75 o más: reciben imagen en vez de video */
+const IMG = {es:{src:'Navidad_Imagen.jpg', name:'Feliz-Navidad.jpg'}, en:{src:'Christmas_Image.jpg', name:'Merry-Christmas.jpg'}};
+function scName(L, M){ return M === 'img' ? (L === 'en' ? 'Christmas Foto' : 'Navidad Foto') : (L === 'en' ? 'Christmas Lote' : 'Navidad Lote'); }
+function mediaOf(p){ return p && p.media === 'img' ? 'img' : 'vid'; }
 const SEND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>';
 const LS = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') } catch(e){ return {} } };
 const save = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch(e){} };
@@ -533,13 +538,14 @@ async function loadClients(){
     (c.policies || []).forEach(pol => { p.nPol = (p.nPol||0) + 1; p.cov = (p.cov||0) + (+pol.coverage||0); p.prem = (p.prem||0) + (+pol.premium||0); });
   });
   people = [...map.values()].filter(p=>p.ppl&&p.ppl.length);
-  people.forEach(p => p.score = priority(p));
+  people.forEach(p => { p.score = priority(p); p.media = (p.ages && p.ages.length && Math.min(...p.ages) >= AGE_IMG) ? 'img' : 'vid'; });
   people.sort((a,b) => (b.score - a.score) || a.names[0].localeCompare(b.names[0]));
   stats(); next();
 }
 const VIDEO = {es:{src:'Navidad.mp4', name:'Feliz-Navidad.mp4'}, en:{src:'Christmas.mp4', name:'Merry-Christmas.mp4'}};
-const vidURL = {};
+const vidURL = {}, imgFiles = {};
 async function loadVideo(){
+  for (const l of ['es','en']) { try { const bi = await (await fetch(IMG[l].src)).blob(); imgFiles[l] = new File([bi], IMG[l].name, {type:'image/jpeg'}); } catch(e){} }
   for (const l of ['es','en']) { try { const b = await (await fetch(VIDEO[l].src)).blob(); videoFiles[l] = new File([b], VIDEO[l].name, {type:'video/mp4'}); vidURL[l] = URL.createObjectURL(b); } catch(e){} }
 }
 
@@ -557,14 +563,16 @@ function queue(){ return people.filter(p => !sent[p.key] && !skipped[p.key]); }
 let gSize = 31;
 const DAY_LIMIT = 200;
 function groupLang(){ const q = queue(); return q.some(p=>p.lang==='es') ? 'es' : 'en'; }
-function groupList(){ const L = groupLang(); return queue().filter(p=>p.lang===L).slice(0, gSize); }
+function groupMedia(){ const L = groupLang(); const f = queue().find(p=>p.lang===L); return mediaOf(f); }
+function groupList(){ const L = groupLang(), M = groupMedia(); return queue().filter(p=>p.lang===L && mediaOf(p)===M).slice(0, gSize); }
 const LOCK_TEST = false;
 function testMode(){ return localStorage.getItem('nv_testmode2') === '1'; }
 function vidCard(L){
-  return `<div class="vid" id="vidCard"><div class="th"><img src="${L==='en'?'Christmas':'Navidad'}_poster.jpg" alt=""></div><div class="tx"><b>${L==='en'?'Video en inglés':'Video en español'}</b>${L==='en'?'“Hi … may this Christmas fill your home with peace…”':'“Hola … que esta Navidad llene su hogar de paz…”'}<br><span>Video + mensaje con el nombre de cada uno</span></div></div>`;
+  return `<div class="vid" id="vidCard"><div class="th"><img src="${L==='en'?'Christmas':'Navidad'}_poster.jpg" alt=""></div><div class="tx"><b>${L==='en'?'Video en inglés':'Video en español'}</b>${L==='en'?'“Hi … thank you for your trust and your kindness…”':'“Hola … gracias por su confianza y su cariño…”'}<br><span>Video + mensaje con el nombre de cada uno</span></div></div>`;
 }
 function esc(t){ return String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-function preview(p, L){
+function preview(p, L, M){
+  M = M || 'vid';
   const nm = p.test ? (p.tname || 'Prueba') : joinNames(p);
   const text = p.test ? MSG[L](p.tname||'', false) : msgFor(p);
   const src = vidURL[L==='en'?'en':'es'] || VIDEO[L==='en'?'en':'es'].src;
@@ -572,7 +580,7 @@ function preview(p, L){
     <div class="iph"><div class="iph-in">
       <div class="iph-top"><div class="iph-isl"></div><div class="iph-av">${esc(initials(nm))}</div><div class="iph-nm">${esc(nm)}</div></div>
       <div class="iph-body">
-        <div class="iph-vid" id="pvVid"><video src="${src}" poster="${L==='en'?'Christmas':'Navidad'}_poster.jpg" muted autoplay loop playsinline preload="metadata"></video><span>Ver con sonido</span></div>
+        ${M === 'img' ? `<div class="iph-vid iph-img" id="pvImg"><img src="${IMG[L==='en'?'en':'es'].src}" alt=""></div>` : `<div class="iph-vid" id="pvVid"><video src="${src}" poster="${L==='en'?'Christmas':'Navidad'}_poster.jpg" muted autoplay loop playsinline preload="metadata"></video><span>Ver con sonido</span></div>`}
         <div class="iph-msg">${esc(text)}</div>
         <div class="iph-del">Entregado</div>
       </div></div></div></div>`;
@@ -581,22 +589,24 @@ function playVideo(L){ $('vplay').src = VIDEO[L==='en'?'en':'es'].src; $('vwrap'
 function initials(n){ return (n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
 function testView(){
   const stage = $('stage'), items = testContacts();
-  let tl = localStorage.getItem('nv_testlang') || 'es';
+  let tl = localStorage.getItem('nv_testlang') || 'es', tm = localStorage.getItem('nv_testmed') || 'vid';
   stage.innerHTML = `<div class="gcard">
     <div class="eyebrow">Prueba</div>
     <div class="gtitle">Enviar a los números de prueba</div>
     <div class="gsub">Ningún cliente recibe nada mientras esté en modo prueba.</div>
     <div class="size" id="tLang"><button data-l="es">Español</button><button data-l="en">Inglés</button></div>
+    <div class="size" id="tMed" style="margin-top:8px"><button data-m="vid">Video</button><button data-m="img">Imagen (${AGE_IMG}+)</button></div>
     <div id="vidBox"></div>
     <div class="names" id="gnames"></div>
     <button class="big test" id="gGo"></button>
   </div>`;
   const off = new Set(), box = $('gnames');
-  const paintGo = () => { const n = items.length - off.size; $('gGo').textContent = n ? `Enviar prueba a ${n}` : 'Elija al menos uno'; $('gGo').disabled = !n; const f = items.find(p => !off.has(p.key)); $('vidBox').innerHTML = f ? preview(f, tl) : ''; const pv = $('pvVid'); if (pv) pv.onclick = () => playVideo(tl); };
+  const paintGo = () => { const n = items.length - off.size; $('gGo').textContent = n ? `Enviar prueba a ${n}` : 'Elija al menos uno'; $('gGo').disabled = !n; const f = items.find(p => !off.has(p.key)); $('vidBox').innerHTML = f ? preview(f, tl, tm) : ''; const pv = $('pvVid'); if (pv) pv.onclick = () => playVideo(tl); };
+  document.querySelectorAll('#tMed button').forEach(b => { b.classList.toggle('on', b.dataset.m === tm); b.onclick = () => { tm = b.dataset.m; localStorage.setItem('nv_testmed', tm); document.querySelectorAll('#tMed button').forEach(x=>x.classList.toggle('on', x===b)); paintGo(); }; });
   document.querySelectorAll('#tLang button').forEach(b => { b.classList.toggle('on', b.dataset.l === tl); b.onclick = () => { tl = b.dataset.l; localStorage.setItem('nv_testlang', tl); document.querySelectorAll('#tLang button').forEach(x=>x.classList.toggle('on', x===b)); paintGo(); }; });
   items.forEach(p => { const r = document.createElement('div'); r.className = 'sel'; r.innerHTML = '<span class="ck">✓</span><span class="nm"></span><span></span>'; r.children[1].textContent = p.full[0]; r.children[2].textContent = p.phone;
     r.onclick = () => { if (off.has(p.key)) off.delete(p.key); else off.add(p.key); r.classList.toggle('sel', !off.has(p.key)); paintGo(); }; box.appendChild(r); });
-  $('gGo').onclick = () => runBatch(items.filter(p => !off.has(p.key)), tl);
+  $('gGo').onclick = () => runBatch(items.filter(p => !off.has(p.key)), tl, tm);
   paintGo();
 }
 function celebra(sk){
@@ -624,12 +634,12 @@ function groupView(){
     stage.innerHTML = celebra(sk);
     return;
   }
-  const L = groupLang(), tk = todayKey();
+  const L = groupLang(), M = groupMedia(), tk = todayKey();
   const today = Object.values(sent).filter(v => v && v.d === tk).length;
   stage.innerHTML = planCard() + `<div class="gcard">
-    <div class="ghead"><div><div class="eyebrow">Siguiente grupo · ${L==='en'?'Inglés':'Español'}</div>
+    <div class="ghead"><div><div class="eyebrow">Siguiente grupo · ${L==='en'?'Inglés':'Español'} · ${M==='img'?'Imagen (' + AGE_IMG + '+)':'Video'}</div>
     <div class="gtitle">Grupo <em>${groupNum()}</em></div></div><div class="gcount"><b>${items.length}</b><span>familias</span></div></div>
-    <div class="gsub">Cada uno recibe el video y su mensaje por separado. Toque un nombre para quitarlo.</div>
+    <div class="gsub">${M==='img'?'Clientes de ' + AGE_IMG + ' años o más: reciben la tarjeta en imagen, que se ve más fácil, y su mensaje.':'Cada uno recibe el video y su mensaje por separado.'} Toque un nombre para quitarlo.</div>
     <div id="prev"></div>
     <div class="names" id="gnames"></div>
     <button class="big" id="gGo">Enviar a estos ${items.length}</button>
@@ -637,7 +647,7 @@ function groupView(){
   </div>`;
   const box = $('gnames');
   const off = new Set();
-  const paintGo = () => { const n = items.length - off.size; $('gGo').textContent = n ? `Enviar a estos ${n}` : 'Elija al menos uno'; $('gGo').disabled = !n; const f = items.find(p => !off.has(p.key)); $('prev').innerHTML = f ? preview(f, L) : ''; const pv = $('pvVid'); if (pv) pv.onclick = () => playVideo(L); };
+  const paintGo = () => { const n = items.length - off.size; $('gGo').textContent = n ? `Enviar a estos ${n}` : 'Elija al menos uno'; $('gGo').disabled = !n; const f = items.find(p => !off.has(p.key)); $('prev').innerHTML = f ? preview(f, L, M) : ''; const pv = $('pvVid'); if (pv) pv.onclick = () => playVideo(L); };
   items.forEach(p => { const r = document.createElement('div'); r.className = 'sel'; r.innerHTML = '<span class="ck">✓</span><span class="nm"></span><span></span>'; r.children[1].textContent = [...new Set(p.full)].join(' y '); r.children[2].textContent = pretty(p.phone);
     r.onclick = () => { if (off.has(p.key)) off.delete(p.key); else off.add(p.key); r.classList.toggle('sel', !off.has(p.key)); paintGo(); }; box.appendChild(r); });
   stage.querySelectorAll('.size button').forEach(b => { b.classList.toggle('on', +b.dataset.g === gSize); b.onclick = () => { gSize = +b.dataset.g; localStorage.setItem('nv_gsize2', gSize); groupView(); }; });
@@ -672,7 +682,7 @@ function next(pick){
     <div class="phone"><span></span><span class="chip" id="chip">Número copiado</span><span class="lang">${cur.lang==='en'?'Inglés':'Español'}</span></div>
     <div class="msg" id="msg" contenteditable="true"></div>
     <div class="edit">Toca el mensaje para editarlo</div>
-    <button class="send" id="send">${SEND_ICON}Enviar video + mensaje</button>
+    <button class="send" id="send">${SEND_ICON}Enviar ${mediaOf(cur)==='img'?'imagen':'video'} + mensaje</button>
     <div class="sub"><button id="back">Volver</button><button id="mark">Ya lo envié</button></div>
     <div class="hint" id="hint"></div>
   </div>`;
@@ -697,7 +707,7 @@ async function share(p, text, mark){
   const num = e164(p.phone);
   navigator.clipboard.writeText(num).catch(()=>{});
   const chip = $('chip'); if (chip) chip.classList.add('show');
-  const vf = videoFiles[p.lang === 'en' ? 'en' : 'es'];
+  const vf = mediaOf(p) === 'img' ? imgFiles[p.lang === 'en' ? 'en' : 'es'] : videoFiles[p.lang === 'en' ? 'en' : 'es'];
   if (!vf) { toast('El video aún está cargando, intenta en unos segundos'); return; }
   const data = {files:[vf], text};
   if (!(navigator.canShare && navigator.canShare(data))) { toast('Abre esta página en Safari del iPhone para adjuntar el video'); return; }
@@ -774,7 +784,8 @@ async function syncFromSheet(quiet){
   } catch(e){ return 0; }
 }
 setInterval(() => { if (!document.hidden) syncFromSheet(); }, 45000);
-function runBatch(its, L){
+function runBatch(its, L, M){
+  M = M || mediaOf(its.find(p=>!p.test)) ;
   if (!its.length) return;
   const payload = its.map(p => e164(p.phone) + '|||' + (p.test ? MSG[L](p.tname||'', false) : msgFor(p))).join('@@@');
   const real = its.filter(p=>!p.test);
@@ -784,7 +795,7 @@ function runBatch(its, L){
     save('nv_sent', sent); stats();
     setTimeout(() => { groupView(); toast(real.length + ' marcados como enviados', () => { real.forEach(p => delete sent[p.key]); save('nv_sent', sent); stats(); groupView(); }); }, 600);
   } else { setTimeout(() => toast('Prueba enviada a ' + its.length), 600); }
-  location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(L === 'en' ? 'Christmas Lote' : 'Navidad Lote') + '&input=text&text=' + encodeURIComponent(payload);
+  location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(scName(L, M)) + '&input=text&text=' + encodeURIComponent(payload);
 }
 const selected = new Map();
 function testContacts(){
@@ -805,9 +816,10 @@ $('selClear').onclick = () => { selected.clear(); paintSel(); rows(); };
 $('selGo').onclick = () => {
   const all = [...selected.values()];
   const L = all.some(p=>p.lang!=='en') ? 'es' : 'en';
-  const its = all.filter(p => (p.lang==='en') === (L==='en'));
+  const M = mediaOf(all.find(p => (p.lang==='en') === (L==='en') && !p.test) || {});
+  const its = all.filter(p => (p.lang==='en') === (L==='en') && (p.test || mediaOf(p) === M));
   its.forEach(p => selected.delete(p.key));
-  if (selected.size) toast(`Después envíe los ${selected.size} en inglés`);
+  if (selected.size) toast(`Después envíe los otros ${selected.size} (otro idioma o ${M==='img'?'video':'imagen'})`);
   closeSheets(); if (its.every(p=>p.test)) runBatch(its, L); else sure(its, L);
 };
 
@@ -815,7 +827,7 @@ $('selGo').onclick = () => {
 let sureItems = null, sureLang = 'es';
 function sure(its, L){
   sureItems = its; sureLang = L;
-  $('sureTxt').innerHTML = `Va a enviar el video y el mensaje a <b>${its.length} clientes reales</b>${L==='en'?' (en inglés)':''}.<br><br>Desde <b>${its[0] ? [...new Set(its[0].full)][0] : ''}</b> hasta <b>${its.length ? [...new Set(its[its.length-1].full)][0] : ''}</b>.`;
+  $('sureTxt').innerHTML = `Va a enviar ${mediaOf(its.find(p=>!p.test))==='img'?'la imagen':'el video'} y el mensaje a <b>${its.length} clientes reales</b>${L==='en'?' (en inglés)':''}.<br><br>Desde <b>${its[0] ? [...new Set(its[0].full)][0] : ''}</b> hasta <b>${its.length ? [...new Set(its[its.length-1].full)][0] : ''}</b>.`;
   openSheet('sheetSure');
 }
 $('sureYes').onclick = () => { const its = sureItems; closeSheets(); runBatch(its, sureLang); };
@@ -880,7 +892,7 @@ function planCard(){
 
 /* envío rápido */
 let batchN = 10, batchLang = 'es', testLang = 'es';
-function batchList(){ return queue().filter(p => p.lang === batchLang).slice(0, batchN); }
+function batchList(){ const q = queue().filter(p => p.lang === batchLang); const M = mediaOf(q[0]); return q.filter(p => mediaOf(p) === M).slice(0, batchN); }
 function renderBatch(){
   const box = $('batchRows'); box.innerHTML = '';
   const items = batchList();
@@ -896,7 +908,7 @@ $('batchGo').onclick = () => {
   const items = batchList(); if (!items.length) return;
   const payload = items.map(p => e164(p.phone) + '|||' + msgFor(p)).join('@@@');
   save('nv_pending', items.map(p=>p.key));
-  location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(batchLang === 'en' ? 'Christmas Lote' : 'Navidad Lote') + '&input=text&text=' + encodeURIComponent(payload);
+  location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(scName(batchLang, mediaOf(items[0]))) + '&input=text&text=' + encodeURIComponent(payload);
 };
 function checkPending(){
   let pend = []; try { pend = JSON.parse(localStorage.getItem('nv_pending') || '[]'); } catch(e){}
@@ -923,7 +935,7 @@ function mode(){ return localStorage.getItem('nv_mode') || 'atajo'; }
 let pendingOne = null;
 function viaShortcut(p, text){
   logToSheet([p], p.lang, 'real'); setTimeout(() => markSent(p), 600);
-  const name = p.lang === 'en' ? 'Christmas Lote' : 'Navidad Lote';
+  const name = scName(p.lang, mediaOf(p));
   location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(name) + '&input=text&text=' + encodeURIComponent(e164(p.phone) + '|||' + text);
 }
 document.addEventListener('visibilitychange', () => {
