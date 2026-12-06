@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#143528">
+<title>Navidad y Año Nuevo — Jorge Martínez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Crimson+Pro:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#1F4A3A;--pine-d:#15362a;--mint:#B7D4C3;--paper:#F3EFE7;--tomato:#C43E2A;--ink:#1d2a24;--line:#E2DCCF;--muted:#6f7c75}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font-family:Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100dvh}
+header{background:var(--pine);color:var(--paper);padding:calc(env(safe-area-inset-top) + 16px) 20px 20px;border-radius:0 0 26px 26px}
+.ring{position:relative;width:74px;height:74px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ring .num b{font-size:18px}
+.ring .num span{font-size:10px;opacity:.7;margin-top:3px}
+.htxt h1{margin:0;font-size:21px;font-weight:700}
+.htxt h1 em{font-family:'Crimson Pro',serif;font-weight:500;color:var(--mint);font-size:24px}
+.stats{display:flex;gap:14px;margin-top:6px;font-size:13px;opacity:.85}
+.stats b{font-weight:700}
+main{flex:1;padding:18px 16px 10px;max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column}
+.stage{position:relative;flex:1;display:flex;flex-direction:column}
+.card{background:#fff;border-radius:22px;padding:22px 20px 20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -26px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.card.out{transform:translateX(-110%) rotate(-4deg);opacity:0}
+.card.in{transform:translateX(30px);opacity:0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.who{font-size:30px;font-weight:800;line-height:1.1;margin:6px 0 4px;color:var(--pine)}
+.phone{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;color:var(--ink)}
+.phone>span:first-child{white-space:nowrap}
+.fulln{font-size:14px;color:var(--muted);margin:-2px 0 8px}
+.chip{white-space:nowrap;font-size:12px;font-weight:600;padding:5px 10px;border-radius:20px;background:var(--mint);color:var(--pine);opacity:0;transform:scale(.8);transition:.25s}
+.chip.show{opacity:1;transform:scale(1)}
+.lang{font-size:12px;font-weight:600;padding:4px 9px;border-radius:20px;background:var(--paper);color:var(--pine);margin-left:auto}
+.msg{margin-top:16px;background:var(--paper);border-radius:16px;padding:14px 16px;font-size:15.5px;line-height:1.45;white-space:pre-wrap;min-height:120px;outline:none;border:1.5px solid transparent}
+.msg:focus{border-color:var(--mint);background:#fff}
+.edit{font-size:13px;color:var(--muted);margin-top:8px;text-align:right}
+.send{margin-top:18px;width:100%;border:0;border-radius:18px;padding:20px;font:inherit;font-size:19px;font-weight:700;background:var(--tomato);color:#fff;box-shadow:0 12px 24px -14px rgba(196,62,42,.8);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.send:active{transform:scale(.98)}
+.send svg{width:22px;height:22px}
+.sub{display:flex;gap:10px;margin-top:10px}
+.sub button{flex:1;border:0;border-radius:14px;padding:14px;font:inherit;font-size:15px;font-weight:600;background:#fff;color:var(--pine);border:1px solid var(--line);cursor:pointer}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.4}
+.hint b{color:var(--pine)}
+nav{display:flex;justify-content:center;gap:8px;padding:10px 16px calc(env(safe-area-inset-bottom) + 14px)}
+nav button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--pine);padding:10px 14px;border-radius:12px;cursor:pointer}
+nav button:active{background:#e9e3d8}
+.celebra{position:relative;overflow:hidden;background:var(--pine);color:var(--paper);border-radius:28px;padding:44px 26px 40px;text-align:center;margin:6px 0 20px;box-shadow:0 18px 40px rgba(21,54,42,.25)}
+.celebra .eyebrow{color:var(--mint);opacity:.9}
+.celebra h2{font-size:34px;font-weight:800;line-height:1.08;margin:14px 0 14px;position:relative;z-index:1}
+.celebra .big1{font-size:19px;line-height:1.45;margin:0 0 22px;opacity:.92;position:relative;z-index:1}
+.celebra .big1 b{color:var(--mint)}
+.celebra .tg{display:inline-block;z-index:1;background:var(--tomato);color:#fff;font-weight:800;font-size:17px;padding:12px 20px;border-radius:999px;position:relative}
+.celebra .firma{font-family:'Crimson Pro',serif;font-style:italic;font-size:30px;color:var(--mint);margin-top:26px;position:relative}
+.celebra .firma small{display:block;font-family:Outfit,sans-serif;font-style:normal;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);opacity:.7;margin-bottom:2px}
+.celebra .num{font-size:64px;font-weight:800;line-height:1;color:var(--paper);position:relative;margin-top:6px}
+.leaf{position:absolute;z-index:0;top:-40px;width:26px;height:26px;opacity:.85;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-40px) rotate(0deg)}100%{transform:translateY(760px) rotate(540deg)}}
+.done{text-align:center;padding:50px 20px}
+.done h2{font-size:28px;color:var(--pine);margin:0 0 8px}
+.done p{color:var(--muted)}
+/* sheets */
+.sheet-bg{position:fixed;inset:0;background:rgba(15,30,24,.45);opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:86dvh;background:var(--paper);border-radius:22px 22px 0 0;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:21;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.sheet.open{transform:none}.sheet-bg.open{opacity:1;pointer-events:auto}
+.sheet-h{padding:14px 18px 10px;display:flex;align-items:center;gap:10px}
+.sheet-h h3{margin:0;font-size:18px;flex:1;color:var(--pine)}
+.sheet-h button{border:0;background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-weight:600;color:var(--pine)}
+.tabs{display:flex;gap:6px;padding:0 18px 10px}
+.tabs button{flex:1;border:0;padding:10px;border-radius:10px;font:inherit;font-size:14px;font-weight:600;background:#fff;color:var(--pine)}
+.tabs button.on{background:var(--pine);color:var(--paper)}
+.search{margin:0 18px 10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff}
+.rows{overflow:auto;padding:0 18px 18px;-webkit-overflow-scrolling:touch}
+.r{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.r .n{flex:1;min-width:0}.r .n b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r .n span{font-size:13px;color:var(--muted)}
+.r button{border:0;border-radius:10px;padding:9px 12px;font:inherit;font-size:13px;font-weight:600;background:var(--paper);color:var(--pine)}
+.r .ok{width:22px;height:22px;border-radius:50%;background:var(--pine);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.set{padding:0 18px 18px;overflow:auto}
+.set .box{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;font-size:14px;line-height:1.5}
+.set .box b{color:var(--pine)}
+.set button.full{width:100%;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:600;background:var(--pine);color:var(--paper);margin-top:8px}
+.set button.ghost{background:var(--paper);color:var(--pine)}
+.set video{display:block;width:100%;max-height:340px;border-radius:12px;background:#000}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 70px);transform:translateX(-50%) translateY(140px);background:var(--pine);color:var(--paper);padding:12px 14px 12px 18px;border-radius:14px;font-size:14px;width:max-content;max-width:92%;transition:transform .3s;z-index:30;display:flex;align-items:center;gap:12px}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#toast button{border:0;background:var(--mint);color:var(--pine);font:inherit;font-weight:700;font-size:13px;padding:7px 11px;border-radius:9px}
+.gcard{background:#fff;border-radius:22px;padding:22px 20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -26px rgba(0,0,0,.35)}
+.gtitle{font-size:26px;font-weight:800;color:var(--pine);line-height:1.15;margin:4px 0 2px}
+.gsub{font-size:15px;color:var(--muted)}
+.size{display:flex;gap:8px;margin:16px 0 4px}
+.size button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px;font:inherit;font-weight:700;font-size:16px;color:var(--pine)}
+.size button.on{background:var(--pine);color:var(--paper);border-color:var(--pine)}
+.names{margin-top:14px;border-top:1px solid var(--line)}
+.names div{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.names div span:last-child{color:var(--muted);white-space:nowrap}
+.big{margin-top:18px;width:100%;border:0;border-radius:18px;padding:22px;font:inherit;font-size:21px;font-weight:800;background:var(--tomato);color:#fff;box-shadow:0 12px 24px -14px rgba(196,62,42,.8)}
+.big:active{transform:scale(.98)}
+.limit{margin-top:12px;font-size:14px;text-align:center;color:var(--muted)}
+.limit b{color:var(--pine)}
+.r.sel{outline:2px solid var(--pine)}
+.ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:800}
+.r.sel .ck,.names div.sel .ck{background:var(--pine);border-color:var(--pine)}
+.r .n{cursor:pointer}
+.selbar{display:none;gap:8px;padding:10px 18px calc(env(safe-area-inset-bottom) + 12px);background:var(--paper);border-top:1px solid var(--line)}
+.selbar.show{display:flex}
+.selbar button{border:0;border-radius:14px;padding:16px;font:inherit;font-weight:800;font-size:16px}
+.selbar .go{flex:1;background:var(--tomato);color:#fff}.selbar .clr{background:#fff;color:var(--pine)}
+.names div{align-items:center;cursor:pointer}
+.names div .nm{flex:1;min-width:0}
+.names div:not(.sel){opacity:.45}
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;justify-content:stretch;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);box-shadow:0 -8px 24px -18px rgba(0,0,0,.35);z-index:25}
+.sheet{bottom:calc(env(safe-area-inset-bottom) + 86px);max-height:calc(100dvh - 160px)}
+main{padding-bottom:110px}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:transparent;border-radius:14px;padding:10px 4px;font:inherit;font-size:16px;font-weight:700;color:var(--muted)}
+.tabbar button svg{width:28px;height:28px}
+.tabbar button.on{background:var(--paper);color:var(--pine)}
+body{font-size:17px}
+.stats{font-size:15px}
+.htxt h1{font-size:23px}
+.eyebrow{font-size:13px}
+.gsub{font-size:16px}
+.names div{font-size:17px;padding:13px 2px}
+.size button{font-size:18px;padding:13px}
+.tabs button{font-size:16px;padding:12px}
+.search{font-size:17px}
+.r{padding:14px}
+.r .n b{font-size:17px}.r .n span{font-size:15px}
+.r button{font-size:15px;padding:10px 14px}
+.sheet-h h3{font-size:20px}
+.sheet-h button{font-size:16px;padding:10px 14px}
+.set .box{font-size:16px}
+.hint{font-size:15px}
+.testbanner{background:#FFF4D6;border:1.5px solid #E8C770;color:#6b5210;border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:16px;line-height:1.4}
+.testbanner b{display:block;font-size:18px;color:#5a440a}
+.big.test{background:var(--pine);box-shadow:none}
+.linkbtn{display:block;width:100%;margin-top:12px;border:0;background:transparent;font:inherit;font-size:16px;font-weight:700;color:var(--pine);text-decoration:underline;padding:8px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.switch button{border:0;border-radius:30px;width:64px;height:36px;background:var(--line);position:relative}
+.switch button::after{content:'';position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch button.on{background:#2f9e5b}.switch button.on::after{left:32px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hlogo{height:34px;width:auto}
+.tmchip{background:#F2C14E;color:#3d2e05;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:7px 11px;border-radius:30px}
+header h1{margin:16px 0 0;font-size:28px;font-weight:700;line-height:1.1}
+header h1 em{font-family:'Crimson Pro',serif;font-weight:500;color:var(--mint);font-size:32px}
+.hsub{font-size:15px;opacity:.75;margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.tiles div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px 8px;text-align:center}
+.tiles b{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.tiles span{font-size:13px;opacity:.75}
+.pbar{height:6px;background:rgba(255,255,255,.12);border-radius:6px;margin-top:12px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--mint);border-radius:6px;transition:width .5s}
+.vid{display:flex;gap:14px;align-items:center;background:var(--paper);border-radius:16px;padding:10px;margin-top:16px}
+.vid .th{position:relative;width:62px;height:110px;border-radius:10px;overflow:hidden;flex:none;background:#1F4A3A}
+.vid .th img{width:100%;height:100%;object-fit:cover}
+.vid .th::after{content:'';position:absolute;left:50%;top:50%;width:0;height:0;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;transform:translate(-35%,-50%);filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.vid .tx{font-size:15px;line-height:1.35;color:var(--ink)}
+.vid .tx b{display:block;font-size:16px;color:var(--pine)}
+.vid .tx span{color:var(--muted)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--mint);color:var(--pine);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}
+.names div:not(.sel) .av{background:var(--line);color:var(--muted)}
+.loading{text-align:center;color:var(--muted);padding:60px 0}
+
+/* ---- marca ---- */
+body{background:var(--paper)}
+header{border-radius:0}
+.tmchip{background:var(--tomato);color:#fff;letter-spacing:.06em}
+.tiles div{background:transparent;border-left:1px solid rgba(255,255,255,.18);border-radius:0;padding:4px 8px}
+.tiles div:first-child{border-left:0}
+.tiles b{font-size:28px}
+header h1 em,.gtitle em{font-family:'Crimson Pro',serif;font-style:italic;font-weight:500}
+.gcard{border-radius:16px;box-shadow:none;border:1px solid var(--line)}
+.eyebrow{color:var(--tomato);letter-spacing:.1em}
+.gtitle{font-weight:700;font-size:24px}
+.vid{border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+.names{border-top:0}
+.names div{border-bottom:1px solid var(--line)}
+.ck{border-radius:6px}
+.big{border-radius:14px;box-shadow:none}
+.size button{border-radius:10px}
+.size button.on{background:var(--pine)}
+.tabbar{box-shadow:none}
+.tabbar button{border-radius:0;position:relative;color:#8a948f}
+.tabbar button.on{background:transparent;color:var(--pine)}
+.tabbar button.on::before{content:'';position:absolute;top:-9px;left:28%;right:28%;height:3px;border-radius:3px;background:var(--tomato)}
+.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.plan-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.plan-t{font-size:20px;font-weight:600;color:var(--ink);margin-top:2px}
+.plan-t b{color:var(--pine);font-size:24px}
+.plan-d{text-align:right;display:flex;align-items:center;gap:8px}
+.plan-d b{font-family:'Crimson Pro',serif;font-style:italic;font-weight:500;font-size:40px;color:var(--tomato);line-height:1}
+.plan-d span{font-size:12px;line-height:1.2;color:var(--muted);text-align:left}
+.pdays{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:14px}
+.pnote{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.4}
+.pd{border-radius:10px;background:var(--paper);text-align:center;padding:7px 2px;display:flex;flex-direction:column;line-height:1.15}
+.pd span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.pd b{font-size:17px;color:var(--ink)}
+.pd i{font-style:normal;font-size:12px;color:var(--muted)}
+.pd.hoy{background:var(--pine)}.pd.hoy span,.pd.hoy b,.pd.hoy i{color:var(--paper)}
+.pd.ok{background:var(--mint)}
+.pd.tarde i{color:var(--tomato);font-weight:700}
+.r{border-radius:12px}
+.sheet{border-radius:18px 18px 0 0}
+/* ---- Navidad ---- */
+:root{--pine:#174433;--pine-d:#0f2e23;--gold:#C9A24A;--gold-l:#E7CF8E}
+header{flex:none;position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,#235a45 0%,#174433 45%,#0f2e23 100%);padding-bottom:22px;border-bottom:3px solid var(--gold)}
+header::before,header::after{content:'';position:absolute;inset:-40px 0 0;pointer-events:none;background-image:radial-gradient(1.6px 1.6px at 12% 20%,rgba(255,255,255,.55) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 32% 60%,rgba(255,255,255,.45) 50%,transparent 51%),radial-gradient(2px 2px at 54% 30%,rgba(255,255,255,.4) 50%,transparent 51%),radial-gradient(1.4px 1.4px at 76% 70%,rgba(255,255,255,.5) 50%,transparent 51%),radial-gradient(1.8px 1.8px at 90% 15%,rgba(255,255,255,.35) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 22% 85%,rgba(255,255,255,.4) 50%,transparent 51%);background-size:260px 220px;animation:snowfall 14s linear infinite}
+header::after{background-size:180px 160px;opacity:.6;animation-duration:9s}
+@keyframes snowfall{from{background-position:0 0}to{background-position:30px 220px}}
+header>*{position:relative;z-index:1}
+header h1 em{color:var(--gold-l)}
+.tiles b{color:#fff}
+.pbar i{background:linear-gradient(90deg,var(--gold),var(--gold-l))}
+.eyebrow{color:#A8862F}
+.plan-d b{color:var(--gold)}
+.pd.ok{background:#E9DDBB}
+.pd.hoy{background:var(--pine)}
+.tabbar button.on::before{background:var(--gold)}
+.gtitle em{color:var(--gold)}
+.pv{margin-top:16px;background:#F7F4EE;border:1px solid var(--line);border-radius:16px;padding:14px}
+.pv-h{font-size:14px;color:var(--muted);margin-bottom:10px}
+.pv-h b{color:var(--pine)}
+.pv-chat{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pv-vid{position:relative;width:132px;height:235px;border-radius:18px;overflow:hidden;background:#0f2e23;cursor:pointer;box-shadow:0 6px 18px -10px rgba(0,0,0,.5)}
+.pv-vid img{width:100%;height:100%;object-fit:cover;display:block}
+.pv-vid i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.85)}
+.pv-vid i::after{content:'';position:absolute;left:18px;top:14px;border-left:14px solid var(--pine);border-top:9px solid transparent;border-bottom:9px solid transparent}
+.pv-vid span{position:absolute;right:8px;bottom:7px;font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.pv-msg{max-width:86%;background:#1f8bff;color:#fff;border-radius:18px 18px 4px 18px;padding:10px 13px;font-size:14.5px;line-height:1.4;white-space:pre-wrap}
+.celebra{background:radial-gradient(120% 80% at 50% 0%,#235a45 0%,#174433 50%,#0f2e23 100%);border:1px solid rgba(201,162,74,.5)}
+.celebra .eyebrow{color:var(--gold-l)}
+.celebra .big1 b{color:var(--gold-l)}
+.celebra .num{color:var(--gold-l)}
+.celebra .tg{background:var(--tomato)}
+.celebra .firma{color:var(--gold-l)}
+.c-tree{display:block;width:150px;height:150px;object-fit:cover;border-radius:50%;margin:0 auto 18px;border:2px solid rgba(201,162,74,.6);position:relative;z-index:1}
+.flake{position:absolute;z-index:0;top:-20px;border-radius:50%;background:rgba(255,255,255,.75);animation:fall linear infinite}
+.vwrap{position:fixed;inset:0;background:rgba(8,20,15,.85);z-index:40;display:none;align-items:center;justify-content:center;padding:20px}
+.vwrap.open{display:flex}
+.vbox{width:100%;max-width:360px;text-align:center}
+.vbox video{width:100%;max-height:75dvh;border-radius:16px;background:#000}
+.vbox button{margin-top:12px;border:0;border-radius:12px;padding:12px 22px;font:inherit;font-weight:700;background:var(--gold);color:var(--pine-d)}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow"><img src="../logo.png" alt="Jorge Martínez" class="hlogo"><span class="tmchip" id="tmChip">Modo prueba</span></div>
+  <h1>Navidad <em>y Año Nuevo</em></h1>
+  <div class="hsub" id="hsub">Envío del video a clientes</div>
+  <div class="tiles">
+    <div><b id="today">0</b><span>Hoy</span></div>
+    <div><b id="sentN">0</b><span>Enviados</span></div>
+    <div><b id="left">–</b><span>Faltan</span></div>
+  </div>
+  <div class="pbar"><i id="pbar"></i></div>
+</header>
+
+<main><div class="stage" id="stage"><div class="loading">Cargando clientes…</div></div></main>
+
+<nav class="tabbar">
+  <button id="goGroup" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>Inicio</span></button>
+  <button id="openList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4"/><path d="M18 14.8c1.9.7 3.1 2.6 3.5 5.2"/></svg><span>Clientes</span></button>
+  <button id="openSet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></button>
+</nav>
+
+<div class="sheet-bg" id="bg"></div>
+<div class="sheet" id="sheetList">
+  <div class="sheet-h"><h3 id="listTitle">Clientes</h3><button data-close>Cerrar</button></div>
+  <div class="tabs" id="listTabs"><button data-t="pend" class="on">Pendientes</button><button data-t="test">Pruebas</button><button data-t="sent">Enviados</button></div>
+  <input class="search" id="q" type="search" placeholder="Buscar nombre o teléfono">
+  <div class="rows" id="rows"></div>
+  <div class="selbar" id="selbar"><button class="clr" id="selClear">Quitar</button><button class="go" id="selGo">Enviar</button></div>
+</div>
+<div class="sheet" id="sheetSet">
+  <div class="sheet-h"><h3>Ajustes</h3><button data-close>Cerrar</button></div>
+  <div class="set">
+    <div class="box"><b>Cómo funciona</b><br>1. En <b>Inicio</b> toque <b>Enviar a estos 31</b>.<br>2. El iPhone manda solo el video y el mensaje a cada cliente, con su nombre.<br>3. Vuelva a esta página: aparece el siguiente grupo.<br>4. Siga el plan: unos 113 por día, del 15 al 23 de diciembre.</div>
+    <div class="box"><b>Quién envía</b><br>Queda anotado en el registro de Google Sheets.
+      <div class="tabs" id="whoTabs" style="padding:10px 0 0"><button data-w="Jorge">Jorge</button><button data-w="Gabby">Gabby</button></div></div>
+    <div class="box"><b>Conexión con Google Sheets</b><br>Pegue aquí el enlace de la Web App. Cada envío se anota solo en la hoja "Envios".
+      <input class="search" id="sheetIn" style="margin:10px 0 0;width:100%" placeholder="https://script.google.com/macros/s/…/exec">
+      <div class="hint" id="sheetSt" style="text-align:left;margin-top:8px"></div>
+      <button class="full ghost" id="pushOld">Pasar a la hoja los envíos ya hechos en este celular</button></div>
+    <div class="box" id="tmBox"><b>Modo prueba</b><br>Encendido: en Inicio solo aparecen los números de prueba. Nada le llega a clientes.
+      <div class="switch"><span id="tmLabel"></span><button id="tmBtn"></button></div></div>
+    <div class="box"><b>Registro de enviados</b><br>Descarga un archivo con todos los clientes a los que ya se les envió, con fecha y hora. Se abre en Excel o Google Sheets.
+      <button class="full" id="csvBtn">Descargar registro</button></div>
+    <div class="box"><b>Forma de envío</b><br><b>Atajo:</b> el número queda puesto solo (usa el atajo <b>Navidad Lote</b>). <b>Compartir:</b> sin atajo, hay que pegar el número.
+      <div class="tabs" id="modeTabs" style="padding:10px 0 0"><button data-m="atajo">Atajo</button><button data-m="compartir">Compartir</button></div></div>
+    <div class="box"><b>Video en español</b><video src="Navidad.mp4" poster="Navidad_poster.jpg" controls playsinline preload="none"></video></div>
+    <div class="box"><b>Video en inglés</b><video src="Christmas.mp4" poster="Christmas_poster.jpg" controls playsinline preload="none"></video></div>
+    <div class="box"><b>Probar con otro número</b><br>Envía el video a cualquier número sin marcar a nadie.
+      <input class="search" id="testNum" style="margin:10px 0 0;width:100%" inputmode="tel" placeholder="+57 319 305 9563" value="+57 319 305 9563">
+      <div class="tabs" id="testTabs" style="padding:10px 0 0"><button data-l="es" class="on">Español</button><button data-l="en">Inglés</button></div>
+      <button class="full" id="testBtn">Enviar prueba</button></div>
+    <div class="box"><b>Prueba de envío rápido</b><br>Un número por línea. Puede poner el nombre antes del número. Usa el idioma elegido arriba y no marca a ningún cliente.
+      <textarea id="testBatch" class="search" style="margin:10px 0 0;width:100%;min-height:110px;font-size:15px">Gabby +57 319 305 9563
+Gabby +57 301 691 5294
+Jorgie +1 310 944 0587
+Iliana +1 310 415 6794
+Pao +57 300 645 1663</textarea>
+      <button class="full" id="testBatchBtn">Probar envío rápido</button></div>
+    <div class="box"><b>Atajos de Navidad (una sola vez)</b><br>Lo más fácil es duplicar el de Acción de Gracias:<br>
+      1. En la app <b>Atajos</b>, mantenga presionado <b>Gracias Lote</b> › <b>Duplicar</b>.<br>
+      2. Cámbiele el nombre a <b>Navidad Lote</b>.<br>
+      3. Borre el primer paso (<b>Obtener archivo</b>) y en su lugar ponga <b>Obtener contenido de URL</b> con este enlace:<br>
+      <input class="search" readonly style="margin:8px 0;width:100%;font-size:13px" value="https://gabinarvaezp.github.io/Thanksginig-clientes/navidad/Navidad.mp4" onclick="this.select()"><br>
+      4. En el paso <b>Enviar mensaje</b> del video, elija <b>Contenido de URL</b>. Lo demás queda igual.<br>
+      5. Para inglés: duplique <b>Navidad Lote</b>, llámelo <b>Christmas Lote</b> y cambie el enlace a:<br>
+      <input class="search" readonly style="margin:8px 0;width:100%;font-size:13px" value="https://gabinarvaezp.github.io/Thanksginig-clientes/navidad/Christmas.mp4" onclick="this.select()"><br>
+      Así no hay que guardar el video en iCloud: el atajo lo toma de aquí.
+      <a class="full" style="display:block;text-align:center;text-decoration:none;border-radius:12px;padding:13px;margin-top:10px;background:#fff;color:#1F4A3A;font-weight:600;border:1px solid #E2DCCF" href="Navidad.mp4" download>Descargar video en español</a><a class="full" style="display:block;text-align:center;text-decoration:none;border-radius:12px;padding:13px;margin-top:8px;background:#fff;color:#1F4A3A;font-weight:600;border:1px solid #E2DCCF" href="Christmas.mp4" download>Descargar video en inglés</a></div>
+    <div class="box"><b>Volver a empezar</b><br>Borra las marcas de enviados en este teléfono.
+      <button class="full ghost" id="resetBtn">Reiniciar progreso</button></div>
+  </div>
+</div>
+<div class="sheet" id="sheetBatch">
+  <div class="sheet-h"><h3>Envío rápido</h3><button data-close>Cerrar</button></div>
+  <div class="set">
+    <div class="box">Envía el video y el mensaje a varios clientes con un toque, <b>cada uno por separado</b>. Necesita los atajos <b>Navidad Lote</b> y <b>Christmas Lote</b> en el iPhone (ver Ajustes).
+      <div class="tabs" id="batchLang" style="padding:12px 0 0"><button data-bl="es" class="on">Español</button><button data-bl="en">Inglés</button></div>
+      <div class="tabs" style="padding:8px 0 0"><button data-n="5">5</button><button data-n="10" class="on">10</button><button data-n="20">20</button></div>
+    </div>
+    <button class="full" id="batchGo" style="margin:0 0 10px;background:#C43E2A;padding:16px;font-size:16px">Enviar</button>
+    <div id="batchRows"></div>
+  </div>
+</div>
+<div class="sheet" id="sheetConfirm">
+  <div class="sheet-h"><h3>¿Se enviaron?</h3></div>
+  <div class="set">
+    <div class="box" id="confirmTxt"></div>
+    <button class="full" id="confYes">Sí, ya se enviaron</button>
+    <button class="full ghost" id="confNo">No, volver a intentar</button>
+  </div>
+</div>
+<div class="sheet" id="sheetSure">
+  <div class="sheet-h"><h3>¿Enviar a clientes?</h3></div>
+  <div class="set">
+    <div class="box" id="sureTxt"></div>
+    <button class="full" id="sureYes" style="background:#C43E2A;padding:18px;font-size:18px">Sí, enviar</button>
+    <button class="full ghost" id="sureNo" style="padding:16px;font-size:17px">Cancelar</button>
+  </div>
+</div>
+<div class="vwrap" id="vwrap" onclick="if(event.target===this){this.classList.remove('open');document.getElementById('vplay').pause()}"><div class="vbox"><video id="vplay" controls playsinline></video><button onclick="document.getElementById('vwrap').classList.remove('open');document.getElementById('vplay').pause()">Cerrar</button></div></div>
+<div id="toast"><span id="toastTxt"></span><button id="toastBtn" style="display:none">Deshacer</button></div>
+
+<script>
+const MSG = {
+  es: (n, pl) => pl
+    ? `Hola${n?' '+n:''}, en esta Navidad quiero agradecerles por su confianza durante este año. Les deseo una Navidad llena de paz y un 2027 con mucha salud y bendiciones para ustedes y su familia. Recuerden que siempre estoy aquí para lo que necesiten.\n\n¡Feliz Navidad y próspero Año Nuevo!\n\nCon cariño,\nAgente Jorge Martínez`
+    : `Hola${n?' '+n:''}, en esta Navidad quiero agradecerle por su confianza durante este año. Le deseo una Navidad llena de paz y un 2027 con mucha salud y bendiciones para usted y su familia. Recuerde que siempre estoy aquí para lo que necesite.\n\n¡Feliz Navidad y próspero Año Nuevo!\n\nCon cariño,\nAgente Jorge Martínez`,
+  en: (n, pl) => `Hi${n?' '+n:''}, this Christmas I want to thank you${pl?(n.endsWith(' family')?' all':' both'):''} for your trust this year. I wish you a peaceful Christmas and a 2027 full of health and blessings for you and your family. Remember, I'm always here for whatever you need.\n\nMerry Christmas and Happy New Year!\n\nWarmly,\nAgent Jorge Martínez`
+};
+const SEND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>';
+const LS = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') } catch(e){ return {} } };
+const save = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch(e){} };
+let people = [], videoFiles = {}, cur = null, tab = 'pend';
+const sent = LS('nv_sent');
+for (const k in sent) if (typeof sent[k] !== 'object') sent[k] = {t: sent[k] || 0, d: ''};
+const skipped = LS('nv_skip'), edits = LS('nv_edits2');
+
+const $ = id => document.getElementById(id);
+function digits(p){return (p||'').replace(/\D/g,'')}
+function e164(p){let d=digits(p);if(d.length===10)d='1'+d;return d?'+'+d:''}
+function pretty(p){let d=digits(p);if(d.length===11&&d[0]==='1')d=d.slice(1);if(d.length===10)return `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;return p}
+function cap(w){return w.toLowerCase().replace(/(^|[\s-])(\S)/g,(a,b,c)=>b+c.toUpperCase())}
+function first(n){return cap((n||'').trim().split(/\s+/)[0]||'')}
+function joinList(u, and){return u.length<=1?(u[0]||''):u.slice(0,-1).join(', ')+' '+and+' '+u[u.length-1]}
+function people_of(p){return p.ppl||[]}
+function shortName(full){const w=full.split(/\s+/);return w.length>1?w[0]+' '+w[w.length>2?w.length-2:1]:w[0]}
+const PART=/^(de|del|la|las|los|y)$/i;
+function famName(ps){
+  const firstW = new Set(ps.map(x=>x.full.split(/\s+/)[0].toLowerCase()));
+  const cnt = new Map(), order = [];
+  ps.forEach(x => new Set(x.full.split(/\s+/).slice(1).filter(w=>w.replace('.','').length>1&&!PART.test(w))).forEach(w => { const k=w.toLowerCase(); if(!cnt.has(k)){cnt.set(k,0);order.push(w)} cnt.set(k,cnt.get(k)+1) }));
+  let best='', bc=0; order.forEach(w=>{const c=cnt.get(w.toLowerCase()); if(c>bc){bc=c;best=w}});
+  return bc>1 ? best : (order.find(w=>!firstW.has(w.toLowerCase())) || '');
+}
+function namesOf(p, lang){
+  const ps = people_of(p); const firsts = ps.map(x=>x.first);
+  if (new Set(firsts.map(f=>f.toLowerCase())).size < firsts.length) {
+    const sn = famName(ps);
+    if (sn) return lang==='en' ? `${sn} family` : `familia ${sn}`;
+  }
+  return joinList(firsts, lang==='en'?'and':'y');
+}
+function joinNames(p){return namesOf(p, p.lang)}
+function isPlural(p){return people_of(p).length > 1}
+function todayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function msgFor(p){return edits[p.key] || MSG[p.lang](joinNames(p), isPlural(p))}
+
+let tTimer;
+function toast(txt, undo){
+  $('toastTxt').textContent = txt;
+  const b = $('toastBtn'); b.style.display = undo ? '' : 'none'; b.onclick = () => { undo(); $('toast').classList.remove('show'); };
+  $('toast').classList.add('show'); clearTimeout(tTimer); tTimer = setTimeout(()=>$('toast').classList.remove('show'), undo ? 5000 : 3200);
+}
+
+function ageOf(b){ const m = String(b||'').match(/(\d{4})-(\d{2})-(\d{2})/); if (!m) return 0; const d = new Date(+m[1], +m[2]-1, +m[3]), n = new Date(); let a = n.getFullYear() - d.getFullYear(); if (n < new Date(n.getFullYear(), d.getMonth(), d.getDate())) a--; return a > 0 && a < 110 ? a : 0; }
+/* prioridad: mayores de 50, mejores clientes y con potencial de recompra */
+function priority(p){
+  const ages = p.ages || [], maxA = ages.length ? Math.max(...ages) : 0, minA = ages.length ? Math.min(...ages) : 0;
+  let s = 0;
+  if (maxA >= 50) s += 30;                                   // mayores de 50
+  if (minA >= 50 && minA <= 80) s += 15;                     // edad para comprar otra póliza
+  s += Math.min(25, (p.prem || 0) / 6);                      // mejores: prima mensual
+  s += Math.min(10, (p.cov || 0) / 2500);                    // mejores: cobertura
+  if ((p.nPol || 0) >= 2) s += 10;                           // ya ha comprado más de una
+  if ((p.cov || 0) > 0 && (p.cov || 0) <= 10000 && minA >= 50 && minA <= 80) s += 15; // cobertura baja: puede recomprar
+  if (p.ppl.length > 1) s += 5;                              // pareja o familia
+  return Math.round(s);
+}
+async function loadClients(){
+  let list = null;
+  try { const raw = localStorage.getItem('clients'); if (raw) list = JSON.parse(raw); } catch(e){}
+  if (!list || !list.length) {
+    try {
+      const html = await (await fetch('/ClientWishes/index.html', {cache:'no-store'})).text();
+      const m = html.match(/const SEED\s*=\s*(\[[\s\S]*?\]);\n/);
+      if (m) list = JSON.parse(m[1]);
+    } catch(e){}
+  }
+  const map = new Map();
+  const PHONE_FIX = { c1116: '(310)944-0589' };
+  (list || []).forEach(c => {
+    if (PHONE_FIX[c.id]) c = Object.assign({}, c, { phone: PHONE_FIX[c.id] });
+    const d = digits(c.phone); if (d.length < 10) return;
+    const k = d.slice(-10);
+    if (!map.has(k)) map.set(k, {key:k, names:[], full:[], phone:c.phone, lang: c.lang === 'en' ? 'en' : 'es'});
+    const p = map.get(k); const fn = cap((c.name||'').trim().replace(/\s+/g,' '));
+    p.ppl = p.ppl || []; if (fn && !p.ppl.some(x=>x.full.toLowerCase()===fn.toLowerCase())) { p.ppl.push({first:first(fn), full:fn}); p.names.push(first(fn)); p.full.push(fn); }
+    const age = ageOf(c.birth); if (age) p.ages = (p.ages || []).concat(age);
+    (c.policies || []).forEach(pol => { p.nPol = (p.nPol||0) + 1; p.cov = (p.cov||0) + (+pol.coverage||0); p.prem = (p.prem||0) + (+pol.premium||0); });
+  });
+  people = [...map.values()].filter(p=>p.ppl&&p.ppl.length);
+  people.forEach(p => p.score = priority(p));
+  people.sort((a,b) => (b.score - a.score) || a.names[0].localeCompare(b.names[0]));
+  stats(); next();
+}
+const VIDEO = {es:{src:'Navidad.mp4', name:'Feliz-Navidad.mp4'}, en:{src:'Christmas.mp4', name:'Merry-Christmas.mp4'}};
+async function loadVideo(){
+  for (const l of ['es','en']) { try { const b = await (await fetch(VIDEO[l].src)).blob(); videoFiles[l] = new File([b], VIDEO[l].name, {type:'video/mp4'}); } catch(e){} }
+}
+
+function stats(){
+  const total = people.length, n = people.filter(p=>sent[p.key]).length, tk = todayKey();
+  const today = Object.values(sent).filter(v => v && v.d === tk).length;
+  $('sentN').textContent = n; $('left').textContent = total - n; $('today').textContent = today;
+  const pc = total ? n/total : 0; $('pbar').style.width = (pc*100) + '%';
+  $('tmChip').style.display = testMode() ? '' : 'none';
+}
+function queue(){ return people.filter(p => !sent[p.key] && !skipped[p.key]); }
+
+let gSize = 31;
+const DAY_LIMIT = 200;
+function groupLang(){ const q = queue(); return q.some(p=>p.lang==='es') ? 'es' : 'en'; }
+function groupList(){ const L = groupLang(); return queue().filter(p=>p.lang===L).slice(0, gSize); }
+const LOCK_TEST = false;
+function testMode(){ return localStorage.getItem('nv_testmode2') === '1'; }
+function vidCard(L){
+  return `<div class="vid" id="vidCard"><div class="th"><img src="${L==='en'?'Christmas':'Navidad'}_poster.jpg" alt=""></div><div class="tx"><b>${L==='en'?'Video en inglés':'Video en español'}</b>${L==='en'?'“Hi … this Christmas I want to thank you…”':'“Hola … en esta Navidad quiero agradecerle…”'}<br><span>Video + mensaje con el nombre de cada uno</span></div></div>`;
+}
+function esc(t){ return String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function preview(p, L){
+  const nm = p.test ? (p.tname || 'Prueba') : joinNames(p);
+  const text = p.test ? MSG[L](p.tname||'', false) : msgFor(p);
+  return `<div class="pv"><div class="pv-h">Así le llega a <b>${esc(nm)}</b></div>
+    <div class="pv-chat"><div class="pv-vid" id="pvVid"><img src="${L==='en'?'Christmas':'Navidad'}_poster.jpg" alt=""><i></i><span>0:31</span></div>
+    <div class="pv-msg">${esc(text)}</div></div></div>`;
+}
+function playVideo(L){ $('vplay').src = VIDEO[L==='en'?'en':'es'].src; $('vwrap').classList.add('open'); $('vplay').play().catch(()=>{}); }
+function initials(n){ return (n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
+function testView(){
+  const stage = $('stage'), items = testContacts();
+  let tl = localStorage.getItem('nv_testlang') || 'es';
+  stage.innerHTML = `<div class="gcard">
+    <div class="eyebrow">Prueba</div>
+    <div class="gtitle">Enviar a los números de prueba</div>
+    <div class="gsub">Ningún cliente recibe nada mientras esté en modo prueba.</div>
+    <div class="size" id="tLang"><button data-l="es">Español</button><button data-l="en">Inglés</button></div>
+    <div id="vidBox"></div>
+    <div class="names" id="gnames"></div>
+    <button class="big test" id="gGo"></button>
+  </div>`;
+  const off = new Set(), box = $('gnames');
+  const paintGo = () => { const n = items.length - off.size; $('gGo').textContent = n ? `Enviar prueba a ${n}` : 'Elija al menos uno'; $('gGo').disabled = !n; const f = items.find(p => !off.has(p.key)); $('vidBox').innerHTML = f ? preview(f, tl) : ''; const pv = $('pvVid'); if (pv) pv.onclick = () => playVideo(tl); };
+  document.querySelectorAll('#tLang button').forEach(b => { b.classList.toggle('on', b.dataset.l === tl); b.onclick = () => { tl = b.dataset.l; localStorage.setItem('nv_testlang', tl); document.querySelectorAll('#tLang button').forEach(x=>x.classList.toggle('on', x===b)); paintGo(); }; });
+  items.forEach(p => { const r = document.createElement('div'); r.className = 'sel'; r.innerHTML = '<span class="ck">✓</span><span class="nm"></span><span></span>'; r.children[1].textContent = p.full[0]; r.children[2].textContent = p.phone;
+    r.onclick = () => { if (off.has(p.key)) off.delete(p.key); else off.add(p.key); r.classList.toggle('sel', !off.has(p.key)); paintGo(); }; box.appendChild(r); });
+  $('gGo').onclick = () => runBatch(items.filter(p => !off.has(p.key)), tl);
+  paintGo();
+}
+function celebra(sk){
+  const n = people.filter(p=>sent[p.key]).length;
+  let snow = '';
+  for (let i = 0; i < 26; i++) { const l = (i * 37) % 100, d = 7 + (i % 6) * 1.4, dl = -(i * 0.7), z = 3 + (i % 4) * 2; snow += `<i class="flake" style="left:${l}%;width:${z}px;height:${z}px;animation-duration:${d}s;animation-delay:${dl}s"></i>`; }
+  return `<div class="celebra">${snow}
+    <img class="c-tree" src="arbol.jpg" alt="">
+    <div class="eyebrow">Navidad y Año Nuevo 2026</div>
+    <h2>¡Felicidades,<br>papá Jorge!</h2>
+    <p class="big1">Ya enviaste el último grupo.</p>
+    <div class="num">${n.toLocaleString('en-US')}</div>
+    <p class="big1">familias recibieron <b>tu mensaje de Navidad</b>.</p>
+    <div class="tg">¡Feliz Navidad y próspero Año Nuevo!</div>
+    <div class="firma"><small>Un abrazo,</small>Gabby</div>
+  </div>${sk ? `<p style="text-align:center;color:var(--muted)">${sk} clientes saltados quedan en Clientes.</p>` : ''}`;
+}
+function groupNum(){ return Math.floor(people.filter(p=>sent[p.key]).length / gSize) + 1; }
+function groupView(){
+  cur = null;
+  if (testMode()) return testView();
+  const stage = $('stage'), items = groupList();
+  if (!items.length) {
+    const sk = people.filter(p=>!sent[p.key] && skipped[p.key]).length;
+    stage.innerHTML = celebra(sk);
+    return;
+  }
+  const L = groupLang(), tk = todayKey();
+  const today = Object.values(sent).filter(v => v && v.d === tk).length;
+  stage.innerHTML = planCard() + `<div class="gcard">
+    <div class="eyebrow">Siguiente grupo · ${L==='en'?'Inglés':'Español'}</div>
+    <div class="gtitle">Grupo ${groupNum()}</div>
+    <div class="gsub">Cada uno recibe el video y su mensaje por separado. Toque un nombre para quitarlo.</div>
+    <div id="prev"></div>
+    <div class="names" id="gnames"></div>
+    <button class="big" id="gGo">Enviar a estos ${items.length}</button>
+    
+  </div>`;
+  const box = $('gnames');
+  const off = new Set();
+  const paintGo = () => { const n = items.length - off.size; $('gGo').textContent = n ? `Enviar a estos ${n}` : 'Elija al menos uno'; $('gGo').disabled = !n; const f = items.find(p => !off.has(p.key)); $('prev').innerHTML = f ? preview(f, L) : ''; const pv = $('pvVid'); if (pv) pv.onclick = () => playVideo(L); };
+  items.forEach(p => { const r = document.createElement('div'); r.className = 'sel'; r.innerHTML = '<span class="ck">✓</span><span class="nm"></span><span></span>'; r.children[1].textContent = [...new Set(p.full)].join(' y '); r.children[2].textContent = pretty(p.phone);
+    r.onclick = () => { if (off.has(p.key)) off.delete(p.key); else off.add(p.key); r.classList.toggle('sel', !off.has(p.key)); paintGo(); }; box.appendChild(r); });
+  stage.querySelectorAll('.size button').forEach(b => { b.classList.toggle('on', +b.dataset.g === gSize); b.onclick = () => { gSize = +b.dataset.g; localStorage.setItem('nv_gsize2', gSize); groupView(); }; });
+  $('gGo').onclick = async () => {
+    const before = items.filter(p => !off.has(p.key));
+    $('gGo').textContent = 'Revisando…';
+    await syncFromSheet(true);
+    if (before.some(p => sent[p.key])) { groupView(); toast('Algunos ya se habían enviado desde otro aparato. La lista se actualizó.'); return; }
+    paintGo();
+    if (today >= DAY_LIMIT && !confirm('Ya envió ' + today + ' hoy. Es mejor seguir mañana para no ser marcado como spam. ¿Enviar de todas formas?')) return;
+    const its = items.filter(p => !off.has(p.key));
+    sure(its, L);
+  };
+  paintGo();
+}
+function next(pick){
+  if (!pick) return groupView();
+  const q = queue();
+  cur = pick;
+  const stage = $('stage');
+  if (!cur) {
+    const sk = people.filter(p=>!sent[p.key] && skipped[p.key]).length;
+    stage.innerHTML = celebra(sk);
+    return;
+  }
+  const pos = people.filter(p=>sent[p.key]).length + 1;
+  stage.innerHTML = `
+  <div class="card in" id="card">
+    <div class="eyebrow">Cliente ${pos} de ${people.length}${skipped[cur.key] ? ' · saltado' : ''}</div>
+    <div class="who"></div>
+    <div class="fulln"></div>
+    <div class="phone"><span></span><span class="chip" id="chip">Número copiado</span><span class="lang">${cur.lang==='en'?'Inglés':'Español'}</span></div>
+    <div class="msg" id="msg" contenteditable="true"></div>
+    <div class="edit">Toca el mensaje para editarlo</div>
+    <button class="send" id="send">${SEND_ICON}Enviar video + mensaje</button>
+    <div class="sub"><button id="back">Volver</button><button id="mark">Ya lo envié</button></div>
+    <div class="hint" id="hint"></div>
+  </div>`;
+  stage.querySelector('.who').textContent = joinNames(cur);
+  stage.querySelector('.fulln').textContent = [...new Set(cur.full)].join(' · ');
+  stage.querySelector('.phone span').textContent = pretty(cur.phone);
+  const msg = $('msg'); msg.textContent = msgFor(cur);
+  msg.addEventListener('input', () => { edits[cur.key] = msg.innerText; save('nv_edits2', edits); });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$('card').classList.remove('in')));
+  $('hint').innerHTML = mode() === 'atajo' ? 'Se envía solo el video y el mensaje a este cliente.' : 'Elige <b>Mensajes</b> y pega el número en <b>Para:</b>';
+  $('send').onclick = () => mode() === 'atajo' ? viaShortcut(cur, msg.innerText) : share(cur, msg.innerText, true);
+  $('back').onclick = () => groupView();
+  $('mark').onclick = () => markSent(cur);
+}
+function advance(){ const c = $('card'); if (c) { c.classList.add('out'); setTimeout(()=>next(), 300); } else next(); }
+function markSent(p){
+  sent[p.key] = {t: Date.now(), d: todayKey()}; delete skipped[p.key];
+  save('nv_sent', sent); save('nv_skip', skipped); stats(); advance();
+  toast('Enviado a ' + joinNames(p), () => { delete sent[p.key]; save('nv_sent', sent); stats(); next(p); });
+}
+async function share(p, text, mark){
+  const num = e164(p.phone);
+  navigator.clipboard.writeText(num).catch(()=>{});
+  const chip = $('chip'); if (chip) chip.classList.add('show');
+  const vf = videoFiles[p.lang === 'en' ? 'en' : 'es'];
+  if (!vf) { toast('El video aún está cargando, intenta en unos segundos'); return; }
+  const data = {files:[vf], text};
+  if (!(navigator.canShare && navigator.canShare(data))) { toast('Abre esta página en Safari del iPhone para adjuntar el video'); return; }
+  try { await navigator.share(data); if (mark) markSent(p); else toast('Prueba enviada'); }
+  catch(e){ if (e.name !== 'AbortError') toast('No se pudo abrir el menú de compartir'); }
+}
+
+/* sheets */
+function openSheet(id){ $('bg').classList.add('open'); $(id).classList.add('open'); }
+function closeSheets(){ document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on', b.id==='goGroup')); $('bg').classList.remove('open'); document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('open')); }
+$('bg').onclick = closeSheets; document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheets);
+$('openList').onclick = () => { setTab('pend'); navOn('openList'); openSheet('sheetList'); };
+$('openSet').onclick = () => { navOn('openSet'); openSheet('sheetSet'); };
+document.querySelectorAll('#listTabs button').forEach(b => b.onclick = () => setTab(b.dataset.t));
+$('q').addEventListener('input', rows);
+function setTab(t){ tab = t; document.querySelectorAll('#listTabs button').forEach(b=>b.classList.toggle('on', b.dataset.t===t)); $('q').value=''; rows(); }
+function rows(){
+  const q = $('q').value.trim().toLowerCase(), qd = digits(q);
+  let items = tab==='test' ? testContacts() : people.filter(p => tab==='sent' ? sent[p.key] : !sent[p.key]);
+  if (q) items = items.filter(p => p.full.join(' ').toLowerCase().includes(q) || (qd && digits(p.phone).includes(qd)));
+  if (tab==='sent') items.sort((a,b)=>sent[b.key].t - sent[a.key].t);
+  $('listTitle').textContent = (tab==='sent'?'Enviados':tab==='test'?'Números de prueba':'Elegir clientes') + ' · ' + items.length;
+  const box = $('rows'); box.innerHTML = '';
+  if (tab==='test') { const h = document.createElement('div'); h.className='hint'; h.style.margin='0 0 10px'; h.textContent = 'Solo para probar, no marcan a ningún cliente. Toque los que quiera y luego Enviar. Se cambian en Ajustes.'; box.appendChild(h); }
+  if (tab==='pend' && !q) { const h = document.createElement('div'); h.className='hint'; h.style.margin='0 0 10px'; h.textContent = 'Toque los nombres para elegirlos y luego Enviar.'; box.appendChild(h); }
+  items.slice(0, 150).forEach(p => {
+    const r = document.createElement('div'); r.className = 'r' + (selected.has(p.key) ? ' sel' : '');
+    r.innerHTML = `${tab==='sent'?'<div class="ok">✓</div>':'<span class="ck">✓</span>'}<div class="n"><b></b><span></span></div><button></button>`;
+    r.querySelector('b').textContent = p.test ? p.full[0] : [...new Set(p.full)].join(' y ');
+    r.querySelector('.n span').textContent = pretty(p.phone) + (p.lang==='en' ? ' · Inglés' : '') + (tab==='sent' && sent[p.key] ? ' · ' + new Date(sent[p.key].t).toLocaleString('es-CO',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '');
+    const b = r.querySelector('button');
+    if (tab==='sent') { b.textContent = 'Desmarcar'; b.onclick = () => { delete sent[p.key]; save('nv_sent', sent); stats(); rows(); }; }
+    else {
+      if (p.test) b.remove(); else { b.textContent = 'Ver'; b.onclick = (e) => { e.stopPropagation(); closeSheets(); next(p); }; }
+      r.onclick = () => { if (selected.has(p.key)) selected.delete(p.key); else selected.set(p.key, p); r.classList.toggle('sel', selected.has(p.key)); paintSel(); };
+    }
+    box.appendChild(r);
+  });
+  if (items.length > 150) { const m = document.createElement('div'); m.className='hint'; m.textContent = `Mostrando 150 de ${items.length}. Use el buscador.`; box.appendChild(m); }
+  paintSel();
+}
+$('testBtn').onclick = () => share({phone: $('testNum').value, key:'test', lang: testLang}, MSG[testLang]('', false), false);
+$('resetBtn').onclick = () => { if (confirm('¿Borrar todas las marcas de enviados y saltados?')) { for (const k in sent) delete sent[k]; for (const k in skipped) delete skipped[k]; save('nv_sent', sent); save('nv_skip', skipped); stats(); next(); closeSheets(); } };
+
+/* envío por lote y selección */
+const SHEET_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbye2nneDpTzOOzo2VUk68nnh8qj3JEVsuEfGTKIi_qRvFNd0eF565JCGwRDD0DRED08/exec';
+function sheetUrl(){ const s = (localStorage.getItem('nv_sheet') || '').trim(); return (!s || s.includes('AKfycbyt8FLo')) ? SHEET_URL_DEFAULT : s; }
+let sheetOk = null; /* true solo si el Apps Script ya maneja la hoja Navidad */
+const HOJA = 'Navidad';
+function who(){ return localStorage.getItem('nv_who') || 'Jorge'; }
+function logToSheet(its, L, mode){
+  const url = sheetUrl(); if (!url || sheetOk === false) return;
+  const rows = its.map(p => ({ key: p.test ? digits(p.phone) : p.key, names: p.test ? (p.tname || 'Prueba') : [...new Set(p.full)].join(' y '), phone: pretty(p.phone), lang: L==='en'?'Inglés':'Español', msg: p.test ? MSG[L](p.tname||'', false) : msgFor(p) }));
+  const body = JSON.stringify({ rows, mode, device: who(), hoja: HOJA });
+  try { if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], {type:'text/plain'}))) return; } catch(e){}
+  fetch(url, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body }).catch(()=>{});
+}
+async function syncFromSheet(quiet){
+  const url = sheetUrl(); if (!url) return;
+  try {
+    const r = await (await fetch(url + '?hoja=' + HOJA, {cache:'no-store'})).json();
+    sheetOk = r.hoja === HOJA; paintSheet();
+    if (!sheetOk) return 0;
+    let n = 0;
+    (r.enviados || []).forEach(x => {
+      const k = String(x.k).replace(/\D/g,'').slice(-10);
+      if (!k || sent[k] || !people.some(p=>p.key===k)) return;
+      const m = String(x.f||'').match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+      const d = m ? (+m[1]) + '-' + (+m[2]) + '-' + (+m[3]) : '';
+      sent[k] = {t: Date.now(), d, remote: 1, pushed: 1}; n++;
+    });
+    if (n) { save('nv_sent', sent); stats(); if (!cur && !quiet) groupView(); }
+    return n;
+  } catch(e){ return 0; }
+}
+setInterval(() => { if (!document.hidden) syncFromSheet(); }, 45000);
+function runBatch(its, L){
+  if (!its.length) return;
+  const payload = its.map(p => e164(p.phone) + '|||' + (p.test ? MSG[L](p.tname||'', false) : msgFor(p))).join('@@@');
+  const real = its.filter(p=>!p.test);
+  logToSheet(its, L, real.length ? 'real' : 'prueba');
+  if (real.length) {
+    const tk = todayKey(), pu = sheetUrl() ? 1 : 0; real.forEach(p => { sent[p.key] = {t: Date.now(), d: tk, pushed: pu}; delete skipped[p.key]; });
+    save('nv_sent', sent); stats();
+    setTimeout(() => { groupView(); toast(real.length + ' marcados como enviados', () => { real.forEach(p => delete sent[p.key]); save('nv_sent', sent); stats(); groupView(); }); }, 600);
+  } else { setTimeout(() => toast('Prueba enviada a ' + its.length), 600); }
+  location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(L === 'en' ? 'Christmas Lote' : 'Navidad Lote') + '&input=text&text=' + encodeURIComponent(payload);
+}
+const selected = new Map();
+function testContacts(){
+  const raw = ((localStorage.getItem('nv_testnums3') || localStorage.getItem('tg_testnums3')) || $('testBatch').value);
+  return raw.split(/\n+/).map(x=>x.trim()).filter(x=>digits(x).length>=10).map((x,i)=>{
+    const nm = x.replace(/[+\d\s()-]+$/,'').trim();
+    const num = x.slice(nm.length).trim();
+    return {key:'t'+digits(num), names:[nm||'Prueba'], full:[nm||('Prueba '+(i+1))], ppl:[{first:nm,full:nm}], phone:num, lang:'es', test:true, tname:nm};
+  });
+}
+function paintSel(){
+  const n = selected.size, bar = $('selbar');
+  bar.classList.toggle('show', n > 0);
+  const es = [...selected.values()].filter(p=>p.lang!=='en').length, en = n - es;
+  $('selGo').textContent = es && en ? `Enviar ${es} en español` : `Enviar a ${n} seleccionado${n===1?'':'s'}`;
+}
+$('selClear').onclick = () => { selected.clear(); paintSel(); rows(); };
+$('selGo').onclick = () => {
+  const all = [...selected.values()];
+  const L = all.some(p=>p.lang!=='en') ? 'es' : 'en';
+  const its = all.filter(p => (p.lang==='en') === (L==='en'));
+  its.forEach(p => selected.delete(p.key));
+  if (selected.size) toast(`Después envíe los ${selected.size} en inglés`);
+  closeSheets(); if (its.every(p=>p.test)) runBatch(its, L); else sure(its, L);
+};
+
+/* confirmación antes de enviar a clientes */
+let sureItems = null, sureLang = 'es';
+function sure(its, L){
+  sureItems = its; sureLang = L;
+  $('sureTxt').innerHTML = `Va a enviar el video y el mensaje a <b>${its.length} clientes reales</b>${L==='en'?' (en inglés)':''}.<br><br>Desde <b>${its[0] ? [...new Set(its[0].full)][0] : ''}</b> hasta <b>${its.length ? [...new Set(its[its.length-1].full)][0] : ''}</b>.`;
+  openSheet('sheetSure');
+}
+$('sureYes').onclick = () => { const its = sureItems; closeSheets(); runBatch(its, sureLang); };
+$('sureNo').onclick = () => closeSheets();
+/* modo prueba */
+function paintTM(){ const on = testMode(); $('tmBtn').classList.toggle('on', on); $('tmLabel').textContent = on ? 'Encendido' : 'Apagado'; }
+$('tmBtn').onclick = () => { localStorage.setItem('nv_testmode2', testMode() ? '0' : '1'); paintTM(); groupView(); };
+paintTM(); if (LOCK_TEST) $('tmBox').style.display = 'none';
+/* sheets + quién */
+function paintSheet(){ const el = $('sheetSt'); if (!el) return; el.innerHTML = !sheetUrl() ? 'Sin conectar todavía.' : sheetOk === false ? '<b style="color:#C43E2A">Falta actualizar el código de Apps Script para Navidad.</b> Mientras tanto los envíos solo se guardan en este aparato.' : sheetOk ? 'Conectado: cada envío se anota en la pestaña <b>Navidad</b>.' : 'Revisando conexión…'; }
+(function(){
+  const inp = $('sheetIn'); inp.value = sheetUrl();
+  const st = paintSheet;
+  inp.addEventListener('change', () => { localStorage.setItem('nv_sheet', inp.value.trim()); st(); syncFromSheet(); }); st();
+  const pw = () => document.querySelectorAll('#whoTabs button').forEach(b => b.classList.toggle('on', b.dataset.w === who()));
+  document.querySelectorAll('#whoTabs button').forEach(b => b.onclick = () => { localStorage.setItem('nv_who', b.dataset.w); pw(); }); pw();
+})();
+$('pushOld').onclick = async () => {
+  const url = sheetUrl();
+  if (!url) { toast('Primero pegue el enlace de Google Sheets'); return; }
+  $('pushOld').textContent = 'Revisando la hoja…';
+  let inSheet = new Set(), ok = true;
+  try { const r = await (await fetch(url + '?hoja=' + HOJA, {cache:'no-store'})).json(); if (r.hoja !== HOJA) throw 0; (r.enviados||[]).forEach(x => inSheet.add(String(x.k).replace(/\D/g,'').slice(-10))); }
+  catch(e){ ok = false; }
+  const its = people.filter(p => sent[p.key] && !inSheet.has(p.key));
+  $('pushOld').textContent = 'Pasar a la hoja los envíos ya hechos en este celular';
+  if (!ok) { toast('No se pudo conectar con la hoja. Revise el enlace.'); return; }
+  if (!its.length) { toast('Todo está al día en la hoja'); return; }
+  ['es','en'].forEach(L => { const g = its.filter(p => (p.lang==='en') === (L==='en')); if (g.length) logToSheet(g, L, 'real'); });
+  toast(its.length + ' envíos pasados a Google Sheets');
+};
+/* registro CSV */
+$('csvBtn').onclick = () => {
+  const rows = people.filter(p => sent[p.key]).sort((a,b)=>sent[a.key].t - sent[b.key].t);
+  if (!rows.length) { toast('Todavía no hay envíos registrados'); return; }
+  const q = v => '"' + String(v).replace(/"/g,'""') + '"';
+  const lines = [['Fecha','Hora','Cliente','Teléfono','Idioma','Mensaje'].map(q).join(',')];
+  rows.forEach(p => { const d = new Date(sent[p.key].t);
+    lines.push([d.toLocaleDateString('es-CO'), d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}), [...new Set(p.full)].join(' y '), pretty(p.phone), p.lang==='en'?'Inglés':'Español', msgFor(p)].map(q).join(',')); });
+  const blob = new Blob(['\ufeff' + lines.join('\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Registro_Navidad_' + todayKey() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+};
+
+/* plan de Jorge */
+const PLAN_START = new Date(2026,11,15), PLAN_DAYS = 9, XMAS = new Date(2026,11,24);
+function planMeta(){ return Math.max(1, Math.ceil(people.length / PLAN_DAYS)); }
+function planCard(){
+  const now = new Date(); const tk = todayKey(); const cells = [];
+  const dn = ['dom','lun','mar','mié','jue','vie','sáb'];
+  for (let i = 0; i < PLAN_DAYS; i++) {
+    const d = new Date(PLAN_START); d.setDate(d.getDate() + i);
+    const k = d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+    const n = Object.values(sent).filter(v => v && v.d === k).length;
+    const cls = n >= planMeta() ? 'ok' : (k === tk ? 'hoy' : (d < now ? 'tarde' : ''));
+    cells.push(`<div class="pd ${cls}"><span>${dn[d.getDay()]}</span><b>${d.getDate()}</b><i>${n}</i></div>`);
+  }
+  const today = Object.values(sent).filter(v => v && v.d === tk).length;
+  const left = Math.max(0, Math.round((XMAS - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5));
+  const before = now < PLAN_START;
+  const t = before ? `Empieza el <b>martes 15</b>` : `Hoy: <b>${today}</b> de ${planMeta()}`;
+  return `<div class="plan"><div class="plan-h"><div><div class="eyebrow">Plan de Jorge · ${planMeta()} por día</div><div class="plan-t">${t}</div></div><div class="plan-d"><b>${left}</b><span>días para<br>Navidad</span></div></div><div class="pdays">${cells.join('')}</div>${before ? '<div class="pnote">Los mensajes llegan la semana antes de Navidad: del 15 al 23 de diciembre.</div>' : ''}</div>`;
+}
+
+/* envío rápido */
+let batchN = 10, batchLang = 'es', testLang = 'es';
+function batchList(){ return queue().filter(p => p.lang === batchLang).slice(0, batchN); }
+function renderBatch(){
+  const box = $('batchRows'); box.innerHTML = '';
+  const items = batchList();
+  items.forEach(p => { const r = document.createElement('div'); r.className = 'r'; r.innerHTML = '<div class="n"><b></b><span></span></div>'; r.querySelector('b').textContent = joinNames(p); r.querySelector('span').textContent = pretty(p.phone); box.appendChild(r); });
+  $('batchGo').textContent = items.length ? `Enviar a estos ${items.length}` : 'No hay pendientes';
+}
+document.querySelectorAll('#sheetBatch .tabs button[data-n]').forEach(b => b.onclick = () => { batchN = +b.dataset.n; document.querySelectorAll('#sheetBatch .tabs button[data-n]').forEach(x=>x.classList.toggle('on', x===b)); renderBatch(); });
+document.querySelectorAll('#batchLang button').forEach(b => b.onclick = () => { batchLang = b.dataset.bl; document.querySelectorAll('#batchLang button').forEach(x=>x.classList.toggle('on', x===b)); renderBatch(); });
+document.querySelectorAll('#testTabs button').forEach(b => b.onclick = () => { testLang = b.dataset.l; document.querySelectorAll('#testTabs button').forEach(x=>x.classList.toggle('on', x===b)); });
+function navOn(id){ document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on', b.id===id)); }
+$('goGroup').onclick = () => { closeSheets(); navOn('goGroup'); groupView(); };
+$('batchGo').onclick = () => {
+  const items = batchList(); if (!items.length) return;
+  const payload = items.map(p => e164(p.phone) + '|||' + msgFor(p)).join('@@@');
+  save('nv_pending', items.map(p=>p.key));
+  location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(batchLang === 'en' ? 'Christmas Lote' : 'Navidad Lote') + '&input=text&text=' + encodeURIComponent(payload);
+};
+function checkPending(){
+  let pend = []; try { pend = JSON.parse(localStorage.getItem('nv_pending') || '[]'); } catch(e){}
+  if (!pend.length || document.hidden) return;
+  $('confirmTxt').textContent = `¿Les llegó el video y el mensaje a los ${pend.length} clientes?`;
+  closeSheets(); openSheet('sheetConfirm');
+}
+$('confYes').onclick = () => {  let pend = JSON.parse(localStorage.getItem('nv_pending') || '[]'); const tk = todayKey();
+  pend.forEach(k => { sent[k] = {t: Date.now(), d: tk}; delete skipped[k]; }); save('nv_sent', sent); save('nv_skip', skipped); localStorage.removeItem('nv_pending'); closeSheets(); stats(); next(); toast(pend.length + ' clientes marcados como enviados'); };
+$('confNo').onclick = () => { localStorage.removeItem('nv_pending'); closeSheets(); };
+
+
+try { const tn = (localStorage.getItem('nv_testnums3') || localStorage.getItem('tg_testnums3')); if (tn) $('testBatch').value = tn; } catch(e){}
+$('testBatch').addEventListener('input', () => localStorage.setItem('nv_testnums3', $('testBatch').value));
+$('testBatchBtn').onclick = () => {
+  const tc = testContacts();
+  if (!tc.length) { toast('Escribe al menos un número'); return; }
+  const payload = tc.map(p => e164(p.phone) + '|||' + MSG[testLang](p.tname||'', false)).join('@@@');
+  location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(testLang === 'en' ? 'Christmas Lote' : 'Navidad Lote') + '&input=text&text=' + encodeURIComponent(payload);
+};
+
+/* envío uno a uno con atajo (número automático) */
+function mode(){ return localStorage.getItem('nv_mode') || 'atajo'; }
+let pendingOne = null;
+function viaShortcut(p, text){
+  logToSheet([p], p.lang, 'real'); setTimeout(() => markSent(p), 600);
+  const name = p.lang === 'en' ? 'Christmas Lote' : 'Navidad Lote';
+  location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(name) + '&input=text&text=' + encodeURIComponent(e164(p.phone) + '|||' + text);
+}
+document.addEventListener('visibilitychange', () => {
+  if (true) return;
+  const p = people.find(x => x.key === pendingOne); pendingOne = null;
+  if (p) setTimeout(() => markSent(p), 350);
+});
+function paintMode(){ document.querySelectorAll('#modeTabs button').forEach(b => b.classList.toggle('on', b.dataset.m === mode())); }
+document.querySelectorAll('#modeTabs button').forEach(b => b.onclick = () => { localStorage.setItem('nv_mode', b.dataset.m); paintMode(); if (cur) next(cur); });
+paintMode();
+
+loadVideo(); loadClients().then(()=>syncFromSheet());
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncFromSheet(); });
+</script>
+</body>
+</html>
