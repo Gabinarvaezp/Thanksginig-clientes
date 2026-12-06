@@ -448,8 +448,8 @@ Pao +57 300 645 1663</textarea>
 
 <script>
 const MSG = {
-  es: (n, pl) => `Hola${n?' '+n:''}, que esta Navidad llegue a su casa con paz, mesa llena y el corazón tranquilo. Gracias por dejarme ser parte de su año. ${pl?'Les deseo':'Le deseo a usted y a su familia'} un 2027 con salud, unión y nuevos comienzos.\n\n¡Feliz Navidad y próspero Año Nuevo!\n\nCon cariño,\nJorge Martínez`,
-  en: (n, pl) => `Hi${n?' '+n:''}, may this Christmas bring your home peace, a full table and a quiet heart. Thank you for letting me be part of your year. Wishing you${pl?' all':' and your family'} a 2027 full of health, togetherness and new beginnings.\n\nMerry Christmas and Happy New Year!\n\nWarmly,\nJorge Martínez`
+  es: (n, pl) => `Hola${n?' '+n:''}, que esta Navidad llene su hogar de paz, amor y momentos en familia. Gracias por dejarme ser parte de su año. ${pl?'Les deseo':'Le deseo a usted y a su familia'} un 2027 con salud, unión y nuevos comienzos.\n\n¡Feliz Navidad y próspero Año Nuevo!\n\nCon cariño,\nJorge Martínez`,
+  en: (n, pl) => `Hi${n?' '+n:''}, may this Christmas fill your home with peace, love and time with family. Thank you for letting me be part of your year. Wishing you${pl?' all':' and your family'} a 2027 full of health, togetherness and new beginnings.\n\nMerry Christmas and Happy New Year!\n\nWarmly,\nJorge Martínez`
 };
 const SEND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>';
 const LS = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') } catch(e){ return {} } };
@@ -561,7 +561,7 @@ function groupList(){ const L = groupLang(); return queue().filter(p=>p.lang===L
 const LOCK_TEST = false;
 function testMode(){ return localStorage.getItem('nv_testmode2') === '1'; }
 function vidCard(L){
-  return `<div class="vid" id="vidCard"><div class="th"><img src="${L==='en'?'Christmas':'Navidad'}_poster.jpg" alt=""></div><div class="tx"><b>${L==='en'?'Video en inglés':'Video en español'}</b>${L==='en'?'“Hi … may this Christmas bring your home peace…”':'“Hola … que esta Navidad llegue a su casa con paz…”'}<br><span>Video + mensaje con el nombre de cada uno</span></div></div>`;
+  return `<div class="vid" id="vidCard"><div class="th"><img src="${L==='en'?'Christmas':'Navidad'}_poster.jpg" alt=""></div><div class="tx"><b>${L==='en'?'Video en inglés':'Video en español'}</b>${L==='en'?'“Hi … may this Christmas fill your home with peace…”':'“Hola … que esta Navidad llene su hogar de paz…”'}<br><span>Video + mensaje con el nombre de cada uno</span></div></div>`;
 }
 function esc(t){ return String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function preview(p, L){
