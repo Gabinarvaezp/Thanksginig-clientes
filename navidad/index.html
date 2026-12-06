@@ -396,12 +396,18 @@ Jorgie +1 310 944 0587
 Iliana +1 310 415 6794
 Pao +57 300 645 1663</textarea>
       <button class="full" id="testBatchBtn">Probar envío rápido</button></div>
-    <div class="box"><b>Atajos de Navidad (una sola vez)</b><br>Lo más fácil es duplicar el de Acción de Gracias:<br>
-      1. En la app <b>Atajos</b>, mantenga presionado <b>Gracias Lote</b> › <b>Duplicar</b>.<br>
-      2. Cámbiele el nombre a <b>Navidad Lote</b>.<br>
-      3. Borre el primer paso (<b>Obtener archivo</b>) y en su lugar ponga <b>Obtener contenido de URL</b> con este enlace:<br>
+    <div class="box"><b>Atajos de Navidad (una sola vez)</b><br>En la app <b>Atajos</b> del iPhone cree uno nuevo llamado <b>Navidad Lote</b> con estos pasos:<br>
+      1. <b>Obtener contenido de URL</b> con este enlace:<br>
       <input class="search" readonly style="margin:8px 0;width:100%;font-size:13px" value="https://gabinarvaezp.github.io/Thanksginig-clientes/navidad/Navidad.mp4" onclick="this.select()"><br>
-      4. En el paso <b>Enviar mensaje</b> del video, elija <b>Contenido de URL</b>. Lo demás queda igual.<br>
+      2. <b>Dividir texto</b>: Entrada del atajo, separador personalizado <b>@@@</b>.<br>
+      3. <b>Repetir con cada</b> elemento:<br>
+      &nbsp;&nbsp;· <b>Dividir texto</b>: Elemento de repetición, separador <b>|||</b><br>
+      &nbsp;&nbsp;· <b>Obtener elemento</b>: Primero → variable <b>Numero</b><br>
+      &nbsp;&nbsp;· <b>Obtener elemento</b>: Último → variable <b>Mensaje</b><br>
+      &nbsp;&nbsp;· <b>Enviar mensaje</b>: Contenido de URL a Numero<br>
+      &nbsp;&nbsp;· <b>Enviar mensaje</b>: Mensaje a Numero<br>
+      &nbsp;&nbsp;· <b>Esperar</b> 3 segundos<br>
+      4. En los dos "Enviar mensaje" desactive <b>Mostrar al ejecutar</b>.<br>
       5. Para inglés: duplique <b>Navidad Lote</b>, llámelo <b>Christmas Lote</b> y cambie el enlace a:<br>
       <input class="search" readonly style="margin:8px 0;width:100%;font-size:13px" value="https://gabinarvaezp.github.io/Thanksginig-clientes/navidad/Christmas.mp4" onclick="this.select()"><br>
       Así no hay que guardar el video en iCloud: el atajo lo toma de aquí.
@@ -442,10 +448,8 @@ Pao +57 300 645 1663</textarea>
 
 <script>
 const MSG = {
-  es: (n, pl) => pl
-    ? `Hola${n?' '+n:''}, en esta Navidad quiero agradecerles por su confianza durante este año. Les deseo una Navidad llena de paz y un 2027 con mucha salud y bendiciones para ustedes y su familia. Recuerden que siempre estoy aquí para lo que necesiten.\n\n¡Feliz Navidad y próspero Año Nuevo!\n\nCon cariño,\nAgente Jorge Martínez`
-    : `Hola${n?' '+n:''}, en esta Navidad quiero agradecerle por su confianza durante este año. Le deseo una Navidad llena de paz y un 2027 con mucha salud y bendiciones para usted y su familia. Recuerde que siempre estoy aquí para lo que necesite.\n\n¡Feliz Navidad y próspero Año Nuevo!\n\nCon cariño,\nAgente Jorge Martínez`,
-  en: (n, pl) => `Hi${n?' '+n:''}, this Christmas I want to thank you${pl?(n.endsWith(' family')?' all':' both'):''} for your trust this year. I wish you a peaceful Christmas and a 2027 full of health and blessings for you and your family. Remember, I'm always here for whatever you need.\n\nMerry Christmas and Happy New Year!\n\nWarmly,\nAgent Jorge Martínez`
+  es: (n, pl) => `Hola${n?' '+n:''}, que esta Navidad llegue a su casa con paz, mesa llena y el corazón tranquilo. Gracias por dejarme ser parte de su año. ${pl?'Les deseo':'Le deseo a usted y a su familia'} un 2027 con salud, unión y nuevos comienzos.\n\n¡Feliz Navidad y próspero Año Nuevo!\n\nCon cariño,\nJorge Martínez`,
+  en: (n, pl) => `Hi${n?' '+n:''}, may this Christmas bring your home peace, a full table and a quiet heart. Thank you for letting me be part of your year. Wishing you${pl?' all':' and your family'} a 2027 full of health, togetherness and new beginnings.\n\nMerry Christmas and Happy New Year!\n\nWarmly,\nJorge Martínez`
 };
 const SEND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>';
 const LS = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') } catch(e){ return {} } };
@@ -557,7 +561,7 @@ function groupList(){ const L = groupLang(); return queue().filter(p=>p.lang===L
 const LOCK_TEST = false;
 function testMode(){ return localStorage.getItem('nv_testmode2') === '1'; }
 function vidCard(L){
-  return `<div class="vid" id="vidCard"><div class="th"><img src="${L==='en'?'Christmas':'Navidad'}_poster.jpg" alt=""></div><div class="tx"><b>${L==='en'?'Video en inglés':'Video en español'}</b>${L==='en'?'“Hi … this Christmas I want to thank you…”':'“Hola … en esta Navidad quiero agradecerle…”'}<br><span>Video + mensaje con el nombre de cada uno</span></div></div>`;
+  return `<div class="vid" id="vidCard"><div class="th"><img src="${L==='en'?'Christmas':'Navidad'}_poster.jpg" alt=""></div><div class="tx"><b>${L==='en'?'Video en inglés':'Video en español'}</b>${L==='en'?'“Hi … may this Christmas bring your home peace…”':'“Hola … que esta Navidad llegue a su casa con paz…”'}<br><span>Video + mensaje con el nombre de cada uno</span></div></div>`;
 }
 function esc(t){ return String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function preview(p, L){
